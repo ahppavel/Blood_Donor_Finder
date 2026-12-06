@@ -1,0 +1,88 @@
+/* Original Blood Donor Finder theme */
+:root {
+  --ink: #201A1B;
+  --muted: #6B6264;
+  --red: #C8102E;
+  --maroon: #6E0B1C;
+  --paper: #F6F4F4;
+  --line: #E4DEDF;
+}
+body { font-family: 'Public Sans', system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; margin:0; }
+h1,h2,h3,h4,h5 { font-family:'Bricolage Grotesque',Georgia,serif; font-weight:700; letter-spacing:-.015em; }
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.site-header { background:#fff; border-bottom:1px solid var(--line); }
+.site-header .container { max-width:1040px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; padding-top:.9rem; padding-bottom:.9rem; }
+.brand { display:flex; align-items:center; gap:.6rem; font-family:'Bricolage Grotesque',Georgia,serif; font-weight:700; font-size:1.2rem; color:var(--ink); text-decoration:none; }
+.brand::before { content:""; width:14px; height:14px; background:var(--red); border-radius:0 50% 50% 50%; transform:rotate(45deg); }
+.site-nav { display:flex; align-items:center; flex-wrap:wrap; gap:1.25rem; }
+.site-nav a { color:var(--muted); text-decoration:none; font-weight:500; font-size:.95rem; }
+.site-nav a:hover { color:var(--ink); }
+.site-nav .btn-request { background:var(--red); color:#fff; padding:.45rem .95rem; border-radius:6px; }
+.site-nav .btn-request:hover { background:var(--maroon); color:#fff; }
+.container.page { max-width:1040px; padding-top:2rem; padding-bottom:3rem; min-height:65vh; }
+.page > h2 { font-size:1.8rem; margin-bottom:1.25rem; }
+.section-title { font-size:1.25rem; margin:2.2rem 0 .8rem; }
+.finder { background:var(--maroon); color:#fff; border-radius:14px; padding:2rem; }
+.finder h1 { color:#fff; font-size:clamp(1.9rem,4vw,2.6rem); margin-bottom:.4rem; }
+.finder p { color:rgba(255,255,255,.8); max-width:46ch; margin-bottom:1.5rem; }
+.finder .field-label { display:block; font-weight:600; font-size:.9rem; margin-bottom:.5rem; }
+.finder :focus-visible { outline-color:#fff; }
+.bg-grid { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; max-width:420px; margin-bottom:1.25rem; }
+.bg-grid input { position:absolute; opacity:0; width:1px; height:1px; }
+.bg-grid label { display:block; text-align:center; padding:.75rem 0; border:1.5px solid rgba(255,255,255,.35); border-radius:8px; font-family:'Bricolage Grotesque',Georgia,serif; font-weight:700; font-size:1.15rem; cursor:pointer; transition:background .15s,color .15s; }
+.bg-grid label:hover { border-color:#fff; }
+.bg-grid input:checked + label { background:#fff; color:var(--maroon); border-color:#fff; }
+.bg-grid input:focus-visible + label { outline:3px solid #fff; outline-offset:2px; }
+.finder-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.75rem; }
+.finder .form-select { min-width:200px; }
+.btn-search { background:#fff; color:var(--maroon); font-weight:600; border:0; padding:.6rem 1.4rem; border-radius:8px; min-height:42px; }
+.btn-search:hover { background:#F3D9DD; }
+.table { --bs-table-bg:#fff; --bs-table-striped-bg:#FBF8F8; border:1px solid var(--line); background:#fff; }
+.table > :not(caption) > * > * { padding:.75rem 1rem; }
+.table thead th { font-weight:600; font-size:.85rem; color:var(--muted); background:#fff; white-space:nowrap; }
+.bg-pill { display:inline-block; min-width:2.6rem; text-align:center; padding:0 .4rem; font-weight:700; color:var(--red); border:1.5px solid var(--red); border-radius:6px; }
+.tag { font-size:.85rem; font-weight:600; color:var(--muted); }
+.tag-urgent { color:#fff; background:var(--red); padding:.15rem .5rem; border-radius:4px; }
+.container > form[method="POST"], .col-md-4 > form[method="POST"] { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.5rem; max-width:620px; }
+.form-label { font-weight:600; font-size:.9rem; }
+.form-control,.form-select { border-color:#D5CDCE; border-radius:8px; padding:.6rem .8rem; min-height:42px; }
+.form-control:focus,.form-select:focus { border-color:var(--red); box-shadow:0 0 0 .2rem rgba(200,16,46,.15); }
+.btn-danger { --bs-btn-bg:var(--red); --bs-btn-border-color:var(--red); --bs-btn-hover-bg:var(--maroon); --bs-btn-hover-border-color:var(--maroon); --bs-btn-active-bg:var(--maroon); --bs-btn-active-border-color:var(--maroon); }
+.btn-outline-danger { --bs-btn-color:var(--red); --bs-btn-border-color:var(--red); --bs-btn-hover-bg:var(--red); --bs-btn-hover-border-color:var(--red); --bs-btn-active-bg:var(--maroon); --bs-btn-active-border-color:var(--maroon); }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; }
+.card h3 { font-size:2rem; color:var(--red); margin-bottom:.1rem; }
+.site-footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem 0 2rem; background:#fff; border-top:1px solid var(--line); }
+.status-label { display:inline-block; border-radius:5px; padding:.25rem .55rem; font-size:.8rem; font-weight:700; background:#F0E9EA; color:var(--muted); white-space:nowrap; }
+.status-available,.status-completed { background:#E3F3E8; color:#21663A; }
+.status-active { background:#E8EFFB; color:#28518D; }
+.status-cancelled { background:#FBE8E8; color:#9B2525; }
+.table-responsive { width:100%; }
+@media(max-width:700px) {
+  .site-header .container { align-items:flex-start; flex-direction:column; }
+  .site-nav { gap:.65rem 1rem; }
+  .container.page { padding-top:1.25rem; padding-bottom:2rem; }
+  .finder { padding:1.35rem; }
+  .finder-row { align-items:stretch; flex-direction:column; }
+  .finder .form-select { min-width:0; width:100%; }
+  .btn-search { width:100%; }
+  .container > form[method="POST"],.col-md-4 > form[method="POST"] { padding:1rem; }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* Searchable city selector */
+.city-picker { position:relative; width:100%; }
+.city-picker-results { position:absolute; z-index:1050; top:44px; left:0; right:0; max-height:230px; overflow-y:auto; background:#fff; border:1px solid #D5CDCE; border-radius:8px; box-shadow:0 8px 22px rgba(32,26,27,.14); padding:.25rem; }
+.city-picker-option { display:block; width:100%; border:0; background:#fff; color:var(--ink); text-align:left; padding:.55rem .7rem; border-radius:6px; cursor:pointer; }
+.city-picker-option:hover,.city-picker-option:focus { background:#FBECEF; color:var(--maroon); outline:none; }
+.city-picker-empty { padding:.65rem .7rem; color:var(--muted); font-size:.9rem; }
+.city-picker-help { display:block; color:var(--muted); font-size:.78rem; margin-top:.3rem; }
+.finder .city-picker-help { color:rgba(255,255,255,.78); }
+.finder .city-picker-results { top:44px; }
+
+/* Division and district picker in the original finder theme */
+.finder .location-picker { flex:1 1 420px; margin:0; }
+.finder .location-picker .form-label { color:#fff; }
+.finder .location-picker .form-select { min-width:180px; }
+.finder .finder-row .btn-search { flex:0 0 auto; }
+.page > form { box-shadow:0 4px 18px rgba(32,26,27,.04); }
+@media(max-width:700px) { .finder .location-picker { width:100%; flex:0 0 auto; } .finder .location-picker .form-select { width:100%; } }
